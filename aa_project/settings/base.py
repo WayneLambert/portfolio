@@ -57,6 +57,7 @@ PROJECT_APPS = [
     "countdown_letters.apps.CountdownLettersConfig",
     "countdown_numbers.apps.CountdownNumbersConfig",
     "cv.apps.CvConfig",
+    "net_trace.apps.NetTraceConfig",
     "pages.apps.PagesConfig",
     "scraping.apps.ScrapingConfig",
     "users.apps.UsersConfig",

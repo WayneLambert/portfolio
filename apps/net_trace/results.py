@@ -1,0 +1,45 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(slots=True)
+class TraceEvent:
+    stage: str
+    message: str
+    duration_ms: float | None = None
+    success: bool | None = None
+    error: str = ""
+
+
+@dataclass(slots=True)
+class TraceResult:
+    url: str
+    method: str = "GET"
+
+    dns_time_ms: float | None = None
+    tcp_time_ms: float | None = None
+    tls_time_ms: float | None = None
+    total_time_ms: float | None = None
+
+    status_code: int | None = None
+    events: list[TraceEvent] = field(default_factory=list)
+
+    def add_event(
+        self,
+        stage: str,
+        message: str,
+        *,
+        duration_ms: float | None = None,
+        success: bool | None = None,
+        error: str = "",
+    ):
+        self.events.append(
+            TraceEvent(
+                stage=stage,
+                message=message,
+                duration_ms=duration_ms,
+                success=success,
+                error=error,
+            )
+        )

@@ -1,0 +1,41 @@
+from django.db import models
+
+
+class NetworkRequest(models.Model):
+    url = models.URLField(max_length=2048)
+    method = models.CharField(max_length=10, default="GET")
+    status_code = models.IntegerField(null=True, blank=True)
+
+    dns_time_ms = models.FloatField(null=True, blank=True)
+    tcp_time_ms = models.FloatField(null=True, blank=True)
+    tls_time_ms = models.FloatField(null=True, blank=True)
+    total_time_ms = models.FloatField(null=True, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"{self.method} {self.url} ({self.status_code})"
+
+
+class NetworkEvent(models.Model):
+    request = models.ForeignKey(NetworkRequest, on_delete=models.CASCADE, related_name="events")
+    sequence = models.PositiveIntegerField()
+    stage = models.CharField(max_length=50)
+    message = models.TextField()
+    duration_ms = models.FloatField(null=True, blank=True)
+    success = models.BooleanField(null=True, blank=True)
+    error = models.TextField(blank=True)
+
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["sequence"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["request", "sequence"],
+                name="unique_event_sequence_per_request",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.sequence}. {self.stage}: {self.message[:50]}"
