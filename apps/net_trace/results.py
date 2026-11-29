@@ -20,9 +20,15 @@ class TraceResult:
     dns_time_ms: float | None = None
     tcp_time_ms: float | None = None
     tls_time_ms: float | None = None
+    http_time_ms: float | None = None
     total_time_ms: float | None = None
 
     status_code: int | None = None
+    final_url: str | None = None
+    http_version: str | None = None
+    response_headers: dict[str, str] = field(default_factory=dict)
+    response_body_bytes: int | None = None
+
     events: list[TraceEvent] = field(default_factory=list)
 
     def add_event(
