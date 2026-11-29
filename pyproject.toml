@@ -88,6 +88,7 @@ respect-ignore-files = false
 # -- RUFF CONFIG ------------------------------------------------------------------------
 
 [tool.ruff]
+
 # Exclude a variety of commonly ignored directories.
 exclude = [
   ".bzr",
@@ -146,6 +147,12 @@ max-complexity = 10
 "apps.users.apps.py" = ["F401"]
 
 [tool.ruff.lint.isort]
+from-first = false
+lines-after-imports = 2
+force-sort-within-sections = true
+combine-as-imports = true
+order-by-type = false
+
 section-order = [
   "future",
   "standard-library",
@@ -153,12 +160,6 @@ section-order = [
   "third-party",
   "first-party",
 ]
-
-from-first = false
-lines-after-imports = 2
-force-sort-within-sections = true
-combine-as-imports = true
-order-by-type = false
 
 known-third-party = [
   "bs4",
@@ -195,6 +196,7 @@ known-first-party = [
   "countdown_letters",
   "countdown_numbers",
   "cv",
+  "net_trace",
   "pages",
   "scraping",
   "users",
@@ -268,6 +270,7 @@ testpaths = [
   "apps/countdown_letters/tests",
   "apps/countdown_numbers/tests",
   "apps/cv/tests",
+  "apps/net_trace/tests",
   "apps/pages/tests",
   "apps/scraping/tests",
   "apps/users/tests",
