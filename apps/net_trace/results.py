@@ -28,6 +28,9 @@ class TraceResult:
     http_version: str | None = None
     response_headers: dict[str, str] = field(default_factory=dict)
     response_body_bytes: int | None = None
+    resolved_addresses: list[dict[str, str]] = field(default_factory=list)
+    selected_address: str | None = None
+    selected_address_family: str | None = None
 
     events: list[TraceEvent] = field(default_factory=list)
 

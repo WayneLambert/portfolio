@@ -16,6 +16,9 @@ class NetworkRequest(models.Model):
     http_version = models.CharField(max_length=20, blank=True)
     response_headers = models.JSONField(default=dict, blank=True)
     response_body_bytes = models.PositiveBigIntegerField(null=True, blank=True)
+    resolved_addresses = models.JSONField(default=list, blank=True)
+    selected_address = models.GenericIPAddressField(null=True, blank=True)
+    selected_address_family = models.CharField(max_length=5, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

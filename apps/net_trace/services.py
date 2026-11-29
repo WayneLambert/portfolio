@@ -28,21 +28,53 @@ def trace_url(url: str) -> TraceResult:
 
     try:
         dns_started = time.perf_counter()
-        ip_address = socket.gethostbyname(host)
+        address_results = socket.getaddrinfo(
+            host,
+            port,
+            family=socket.AF_UNSPEC,
+            type=socket.SOCK_STREAM,
+        )
         dns_duration_ms = (time.perf_counter() - dns_started) * 1000
 
+        addresses = []
+        for family, _, _, _, sockaddr in address_results:
+            address = sockaddr[0]
+            address_family = "IPv6" if family == socket.AF_INET6 else "IPv4"
+            resolved_address = {
+                "family": address_family,
+                "address": address,
+            }
+
+            if resolved_address not in addresses:
+                addresses.append(resolved_address)
+
+        trace.resolved_addresses = addresses
         trace.dns_time_ms = dns_duration_ms
         trace.add_event(
             "DNS",
-            f"{host} resolved to {ip_address}",
+            f"{host} resolved to {len(addresses)} address(es): "
+            + ", ".join(f"{item['family']} {item['address']}" for item in addresses),
             duration_ms=dns_duration_ms,
-            success=True,
+            success=bool(addresses),
         )
 
-        measure_tcp(ip_address, port, trace)
+        if not addresses:
+            raise OSError(f"No addresses resolved for {host}")
+
+        selected_address = addresses[0]
+        trace.selected_address = selected_address["address"]
+        trace.selected_address_family = selected_address["family"]
+
+        trace.add_event(
+            "ADDRESS SELECTION",
+            f"Using first resolver result: "
+            f"{trace.selected_address_family} {trace.selected_address}",
+        )
+
+        measure_tcp(trace.selected_address, port, trace)
 
         if parsed.scheme == "https":
-            measure_tls(ip_address, port, host, trace)
+            measure_tls(trace.selected_address, port, host, trace)
 
         http_started = time.perf_counter()
 
@@ -102,6 +134,9 @@ def save_trace(trace: TraceResult) -> NetworkRequest:
         http_version=trace.http_version or "",
         response_headers=trace.response_headers,
         response_body_bytes=trace.response_body_bytes,
+        resolved_addresses=trace.resolved_addresses,
+        selected_address=trace.selected_address,
+        selected_address_family=trace.selected_address_family or "",
     )
 
     events = [
