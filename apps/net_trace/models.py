@@ -9,7 +9,13 @@ class NetworkRequest(models.Model):
     dns_time_ms = models.FloatField(null=True, blank=True)
     tcp_time_ms = models.FloatField(null=True, blank=True)
     tls_time_ms = models.FloatField(null=True, blank=True)
+    http_time_ms = models.FloatField(null=True, blank=True)
     total_time_ms = models.FloatField(null=True, blank=True)
+
+    final_url = models.URLField(max_length=2048, null=True, blank=True)
+    http_version = models.CharField(max_length=20, blank=True)
+    response_headers = models.JSONField(default=dict, blank=True)
+    response_body_bytes = models.PositiveBigIntegerField(null=True, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

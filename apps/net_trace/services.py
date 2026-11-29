@@ -50,7 +50,13 @@ def trace_url(url: str) -> TraceResult:
             response = client.get(url)
 
         http_duration_ms = (time.perf_counter() - http_started) * 1000
+        trace.http_time_ms = http_duration_ms
         trace.status_code = response.status_code
+        trace.final_url = str(response.url)
+        trace.http_version = response.http_version
+        trace.response_headers = dict(response.headers)
+        trace.response_body_bytes = len(response.content)
+
         trace.add_event(
             "HTTP",
             f"Received status {response.status_code}",
@@ -58,6 +64,19 @@ def trace_url(url: str) -> TraceResult:
             success=response.is_success,
         )
         trace.add_event("HTTP", f"Final URL: {response.url}")
+
+        for redirect in response.history:
+            location = redirect.headers.get("location", "(no Location header)")
+            trace.add_event(
+                "REDIRECT",
+                f"{redirect.status_code} {redirect.url} -> {location}",
+            )
+
+        trace.add_event("HTTP", f"Protocol: {response.http_version}")
+        trace.add_event(
+            "HTTP",
+            f"Decoded response body: {len(response.content)} bytes",
+        )
 
     except (OSError, httpx.HTTPError) as exc:
         trace.add_event("ERROR", str(exc), success=False, error=str(exc))
@@ -77,7 +96,12 @@ def save_trace(trace: TraceResult) -> NetworkRequest:
         dns_time_ms=trace.dns_time_ms,
         tcp_time_ms=trace.tcp_time_ms,
         tls_time_ms=trace.tls_time_ms,
+        http_time_ms=trace.http_time_ms,
         total_time_ms=trace.total_time_ms,
+        final_url=trace.final_url,
+        http_version=trace.http_version or "",
+        response_headers=trace.response_headers,
+        response_body_bytes=trace.response_body_bytes,
     )
 
     events = [
