@@ -1,6 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Literal, TypedDict
+
+
+class ResolvedAddress(TypedDict):
+    family: Literal["IPv4", "IPv6"]
+    address: str
 
 
 @dataclass(slots=True)
@@ -28,7 +34,7 @@ class TraceResult:
     http_version: str | None = None
     response_headers: dict[str, str] = field(default_factory=dict)
     response_body_bytes: int | None = None
-    resolved_addresses: list[dict[str, str]] = field(default_factory=list)
+    resolved_addresses: list[ResolvedAddress] = field(default_factory=list)
     selected_address: str | None = None
     selected_address_family: str | None = None
 

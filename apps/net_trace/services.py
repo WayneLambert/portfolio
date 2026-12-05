@@ -7,41 +7,53 @@ from django.db import transaction
 import httpx
 
 from net_trace.models import NetworkEvent, NetworkRequest
-from net_trace.results import TraceResult
+from net_trace.results import ResolvedAddress, TraceResult
 from net_trace.trace import measure_tcp, measure_tls
 
 
 def trace_url(url: str) -> TraceResult:
     parsed = urlparse(url)
+    host = parsed.hostname
 
-    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+    if parsed.scheme not in {"http", "https"} or not host:
         raise ValueError("URL must include a hostname and use http:// or https://")
 
     try:
-        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        port = parsed.port
     except ValueError as exc:
         raise ValueError(f"URL contains an invalid port: {exc}") from exc
 
+    if port is None:
+        port = 443 if parsed.scheme == "https" else 80
+
     trace = TraceResult(url=url)
     total_started = time.perf_counter()
-    host = parsed.hostname
 
     try:
         dns_started = time.perf_counter()
+
         address_results = socket.getaddrinfo(
             host,
             port,
             family=socket.AF_UNSPEC,
             type=socket.SOCK_STREAM,
         )
+
         dns_duration_ms = (time.perf_counter() - dns_started) * 1000
 
-        addresses = []
+        addresses: list[ResolvedAddress] = []
+
         for family, _, _, _, sockaddr in address_results:
+            if family not in {socket.AF_INET, socket.AF_INET6}:
+                continue
+
             address = sockaddr[0]
-            address_family = "IPv6" if family == socket.AF_INET6 else "IPv4"
-            resolved_address = {
-                "family": address_family,
+
+            if not isinstance(address, str):
+                continue
+
+            resolved_address: ResolvedAddress = {
+                "family": "IPv6" if family == socket.AF_INET6 else "IPv4",
                 "address": address,
             }
 
@@ -50,6 +62,7 @@ def trace_url(url: str) -> TraceResult:
 
         trace.resolved_addresses = addresses
         trace.dns_time_ms = dns_duration_ms
+
         trace.add_event(
             "DNS",
             f"{host} resolved to {len(addresses)} address(es): "
@@ -62,19 +75,21 @@ def trace_url(url: str) -> TraceResult:
             raise OSError(f"No addresses resolved for {host}")
 
         selected_address = addresses[0]
-        trace.selected_address = selected_address["address"]
-        trace.selected_address_family = selected_address["family"]
+        ip_address = selected_address["address"]
+        address_family = selected_address["family"]
+
+        trace.selected_address = ip_address
+        trace.selected_address_family = address_family
 
         trace.add_event(
             "ADDRESS SELECTION",
-            f"Using first resolver result: "
-            f"{trace.selected_address_family} {trace.selected_address}",
+            f"Using first resolver result: {address_family} {ip_address}",
         )
 
-        measure_tcp(trace.selected_address, port, trace)
+        measure_tcp(ip_address, port, trace)
 
         if parsed.scheme == "https":
-            measure_tls(trace.selected_address, port, host, trace)
+            measure_tls(ip_address, port, host, trace)
 
         http_started = time.perf_counter()
 
@@ -82,6 +97,7 @@ def trace_url(url: str) -> TraceResult:
             response = client.get(url)
 
         http_duration_ms = (time.perf_counter() - http_started) * 1000
+
         trace.http_time_ms = http_duration_ms
         trace.status_code = response.status_code
         trace.final_url = str(response.url)
@@ -95,16 +111,19 @@ def trace_url(url: str) -> TraceResult:
             duration_ms=http_duration_ms,
             success=response.is_success,
         )
+
         trace.add_event("HTTP", f"Final URL: {response.url}")
 
         for redirect in response.history:
             location = redirect.headers.get("location", "(no Location header)")
+
             trace.add_event(
                 "REDIRECT",
                 f"{redirect.status_code} {redirect.url} -> {location}",
             )
 
         trace.add_event("HTTP", f"Protocol: {response.http_version}")
+
         trace.add_event(
             "HTTP",
             f"Decoded response body: {len(response.content)} bytes",
