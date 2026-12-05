@@ -12,7 +12,7 @@ class NetworkRequest(models.Model):
     http_time_ms = models.FloatField(null=True, blank=True)
     total_time_ms = models.FloatField(null=True, blank=True)
 
-    final_url = models.URLField(max_length=2048, null=True, blank=True)
+    final_url = models.URLField(max_length=2048, blank=True)
     http_version = models.CharField(max_length=20, blank=True)
     response_headers = models.JSONField(default=dict, blank=True)
     response_body_bytes = models.PositiveBigIntegerField(null=True, blank=True)
@@ -38,13 +38,13 @@ class NetworkEvent(models.Model):
     timestamp = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["sequence"]
-        constraints = [
+        ordering = ("sequence",)
+        constraints = (
             models.UniqueConstraint(
                 fields=["request", "sequence"],
                 name="unique_event_sequence_per_request",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.sequence}. {self.stage}: {self.message[:50]}"

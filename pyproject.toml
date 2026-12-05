@@ -4,141 +4,101 @@
 name = "Portfolio"
 version = "0.0.0"
 requires-python = "==3.14.3"
+package = false
 
 dependencies = [
-  "django==6.0.4",
-  "djangorestframework==3.17.1",
-  "django-crispy-forms==2.6",
-  "django-recaptcha==4.1.0",
-  "django-widget-tweaks==1.5.1",
-  "django-shapeshifter==18.9.23",
-  "django-guardian==3.3.1",
-  "django-axes==8.3.1",
-  "django-storages==1.14.6",
-  "django-ses==4.7.2",
-  "django-filter==25.2",
-  "django-tinymce==5.0.0",
-  "django-bootstrap4==26.1",
-  "django-two-factor-auth==1.18.1",
-  "gunicorn==25.3.0",
-  "whitenoise==6.12.0",
-  "requests==2.33.1",
   "beautifulsoup4==4.14.3",
-  "markdown==3.10.2",
   "boto3==1.42.88",
-  "pygments==2.20.0",
-  "pillow==12.2.0",
-  "phonenumbers==9.0.27",
-  "django-encrypted-model-fields==0.6.5",
-  "rich==15.0.0",
-  "crispy-bootstrap4==2026.2",
-  "psycopg==3.3.3",
-  "dj-database-url==3.1.2",
   "click==8.3.2",
+  "crispy-bootstrap4==2026.2",
+  "dj-database-url==3.1.2",
+  "django==6.0.4",
+  "django-axes==8.3.1",
+  "django-bootstrap4==26.1",
+  "django-crispy-forms==2.6",
+  "django-encrypted-model-fields==0.6.5",
+  "django-filter==25.2",
+  "django-guardian==3.3.1",
+  "django-recaptcha==4.1.0",
+  "django-ses==4.7.2",
+  "django-shapeshifter==18.9.23",
+  "django-storages==1.14.6",
+  "django-tinymce==5.0.0",
+  "django-two-factor-auth==1.18.1",
+  "django-widget-tweaks==1.5.1",
+  "djangorestframework==3.17.1",
+  "gunicorn==25.3.0",
   "httpx==0.28.1",
+  "markdown==3.10.2",
+  "phonenumbers==9.0.27",
+  "pillow==12.2.0",
+  "psycopg==3.3.3",
+  "pygments==2.20.0",
+  "requests==2.33.1",
+  "rich==15.0.0",
   "weasyprint==68.1",
+  "whitenoise==6.12.0",
 ]
 
 [dependency-groups]
 dev = [
+  "bandit>=1.7.6,<2.0.0",
+  "bpython>=0.26,<0.27",
+  "coverage>=7.13.5,<8.0.0",
+  "debugpy>=1.8.20,<2.0.0",
   "django-debug-toolbar==6.3.0",
   "django-extensions==4.1",
-  "pytest>=9.0.2,<10.0.0",
-  "coverage>=7.13.5,<8.0.0",
-  "pytest-django>=4.12.0,<5.0.0",
-  "pytest-cov>=7.1.0,<8.0.0",
-  "pytest-factoryboy>=2.8.1,<3.0.0",
-  "mixer==7.2.2",
+  "django-types>=0.24.0",
+  "django-watchfiles>=1.4.0",
   "hypothesis>=6.151.11,<7.0.0",
-  "bandit>=1.7.6,<2.0.0",
-  "wily>=1.25.0,<2.0.0",
-  "bpython>=0.26,<0.27",
   "ipdb>=0.13.13,<0.14.0",
+  "mixer==7.2.2",
+  "mypy>=1.20.0",
+  "pytest>=9.0.2,<10.0.0",
+  "pytest-cov>=7.1.0,<8.0.0",
+  "pytest-django>=4.12.0,<5.0.0",
+  "pytest-factoryboy>=2.8.1,<3.0.0",
+  "pytest-mock>=3.15.1,<4.0.0",
   "pytest-randomly>=4.0.1,<5.0.0",
   "pytest-vcr>=1.0.2,<2.0.0",
-  "pytest-mock>=3.15.1,<4.0.0",
   "pytest-xdist>=3.8.0,<4.0.0",
-  "ruff>=0.15.9,<0.16.0",
-  "ty>=0.0.29,<0.1.0",
-  "debugpy>=1.8.20,<2.0.0",
-  "django-watchfiles>=1.4.0",
-  "mypy>=1.20.0",
-  "django-stubs>=6.0.2",
+  "ruff (>=0.17.6,<0.18.0)",
+  "ty (>=1.0.0,<2.0.0)",
+  "wily>=1.25.0,<2.0.0",
 ]
-
-[tool.uv]
-package = false
-
-
-# -- TY CONFIG --------------------------------------------------------------------------
-
-[tool.ty.environment]
-python = "/Users/wayne-lambert/dev/portfolio/src/.venv/bin/python"
-root = ["./"]
-python-version = "3.14"
-extra-paths = []
-
-# [tool.ty.overrides.analysis]
-# allowed-unresolved-imports = []
-
-[tool.ty.src]
-respect-ignore-files = false
 
 
 # -- RUFF CONFIG ------------------------------------------------------------------------
 
 [tool.ruff]
-
-# Exclude a variety of commonly ignored directories.
-exclude = [
-  ".bzr",
-  ".direnv",
-  ".eggs",
-  ".git",
-  ".git-rewrite",
-  ".hg",
-  ".mypy_cache",
-  ".nox",
-  ".pants.d",
-  ".pytype",
-  ".ruff_cache",
-  ".svn",
-  ".tox",
-  ".venv",
-  "__pypackages__",
-  "_build",
-  "buck-out",
-  "build",
-  "dist",
-  "node_modules",
-  "venv",
-  "**/migrations/*",
-]
-
-extend-include = ["*.ipynb"]
-
-# Same as Black.
 line-length = 99
 indent-width = 4
-
-# Assume Python 3.14
-target-version = "py314"
+extend-exclude = ["build", "**/migrations/*"]
+force-exclude = true
+unsafe-fixes = false
 
 [tool.ruff.lint]
-# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
-select = ["E4", "E7", "E9", "F", "I"]
-extend-select = ["I"]
-ignore = ["I001"]
-
-# Allow fix for all enabled rules (when `--fix`) is provided.
-fixable = ["ALL"]
-unfixable = []
-
-# Allow unused variables when underscore-prefixed.
-dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
-
-[tool.ruff.lint.mccabe]
-max-complexity = 10
+select = [
+  "E4",  # Import-related errors
+  "E7",  # Statement-related errors
+  "E9",  # Runtime and syntax errors
+  "F",   # Pyflakes
+  "I",   # Import organisation
+  "N",   # PEP 8 naming conventions
+  "UP",  # Modern Python syntax
+  "B",   # Potential bugs
+  "A",   # Built-in name shadowing
+  "C4",  # Comprehensions
+  "DJ",  # Django
+  "DTZ", # Timezone-aware datetimes
+  "G",   # Logging format
+  "PIE", # Miscellaneous improvements
+  "PT",  # pytest
+  "RET", # Return statements
+  "SIM", # Code simplification
+  "PTH", # pathlib
+  "RUF", # Ruff-specific rules
+]
 
 [tool.ruff.lint.per-file-ignores]
 "aa_project.settings.prod.py" = ["F403", "F405"]
@@ -159,6 +119,7 @@ section-order = [
   "django",
   "third-party",
   "first-party",
+  "local-folder",
 ]
 
 known-third-party = [
@@ -190,6 +151,8 @@ known-third-party = [
 ]
 
 known-first-party = [
+  "aa_project",
+  "apps",
   "api",
   "blog",
   "contacts",
@@ -203,29 +166,62 @@ known-first-party = [
 ]
 
 [tool.ruff.lint.isort.sections]
-"django" = ["django"]
+django = ["django"]
 
 [tool.ruff.format]
-# Like Black, use double quotes for strings.
 quote-style = "double"
-
-# Like Black, indent with spaces, rather than tabs.
 indent-style = "space"
-
-# Like Black, respect magic trailing commas.
 skip-magic-trailing-comma = false
-
-# Like Black, automatically detect the appropriate line ending.
 line-ending = "auto"
 
 
+# -- TY CONFIG --------------------------------------------------------------------------
+
+[tool.ty.environment]
+python-platform = "linux"
+root = [".", "./apps"]
+
+
+# -- BANDIT CONFIG ----------------------------------------------------------------------
+
+[tool.bandit]
+targets = ["/code/"]
+exclude = [
+  ".venv/*",
+  "*apps.py",
+  "*/migrations/*",
+  "test_*.py",
+  "*/node_modules/*",
+  "./cacheback/*",
+  "*/static/*",
+  "*/staticfiles/*",
+  "*/tests/test*.py",
+  ".pytest_cache/*",
+  ".hypothesis/*",
+  "*wsgi.py",
+  "*asgi.py",
+  "manage.py",
+  "*__init__.py",
+  "*__pycache__",
+  "*/site-packages/*",
+  "*/distutils/*",
+  "*/.git/*",
+  ".github/*",
+  "*/scss/*",
+  "*/htmlcov/*",
+  "*/logs/*",
+  "*/media/*",
+]
+
+
 # -- PYTEST CONFIG ----------------------------------------------------------------------
+
 [tool.pytest.ini_options]
-minversion = "6.0"
-django_find_project = true
-python_files = "test_*.py"
+minversion = "9.0"
 python_classes = "Test*"
+python_files = "test_*.py"
 python_functions = "test_*"
+django_find_project = true
 
 addopts = [
   "--ds=aa_project.settings.pytest.pytest",
@@ -246,7 +242,8 @@ addopts = [
 ]
 
 norecursedirs = [
-  ".* build",
+  ".*",
+  "build",
   "dist",
   "*.egg",
   "node_modules",
@@ -279,20 +276,20 @@ testpaths = [
 # Command Line Options
 console_output_style = "progress"
 log_cli = true
-log_cli_level = "WARNING"
-log_cli_format = "%(asctime)s %(levelname)s %(message)s"
 log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+log_cli_format = "%(asctime)s %(levelname)s %(message)s"
+log_cli_level = "WARNING"
 
-# Log Options
-log_level = "INFO"
 log_date_format = "%Y-%m-%d %H:%M:%S"
 log_format = "%(asctime)s %(levelname)s %(message)s"
+# Log Options
+log_level = "INFO"
 
 # Log File Options
 log_file = "logs/pytest/pytest_logs.log"
-log_file_level = "DEBUG"
-log_file_format = "%(asctime)s %(levelname)s %(message)s"
 log_file_date_format = "%Y-%m-%d %H:%M:%S"
+log_file_format = "%(asctime)s %(levelname)s %(message)s"
+log_file_level = "DEBUG"
 
 
 # -- COVERAGE CONFIG --------------------------------------------------------------------
@@ -346,41 +343,3 @@ exclude_lines = [
   "raise NotImplementedError",
 ]
 omit = ["venv/*", "tests/*", "setup.py", "*/__main__.py"]
-
-
-# -- BANDIT CONFIG ----------------------------------------------------------------------
-
-[tool.bandit]
-targets = ["/code/"]
-exclude = [
-  ".venv/*",
-  "*apps.py",
-  "*/migrations/*",
-  "test_*.py",
-  "*/node_modules/*",
-  "./cacheback/*",
-  "*/static/*",
-  "*/staticfiles/*",
-  "*/tests/test*.py",
-  ".pytest_cache/*",
-  ".hypothesis/*",
-  "*wsgi.py",
-  "*asgi.py",
-  "manage.py",
-  "*__init__.py",
-  "*__pycache__",
-  "*/site-packages/*",
-  "*/distutils/*",
-  "*/.git/*",
-  ".github/*",
-  "*/scss/*",
-  "*/htmlcov/*",
-  "*/logs/*",
-  "*/media/*",
-]
-
-
-# -- HEROKU CONFIG ----------------------------------------------------------------------
-
-[com.heroku.build.labs]
-build_config_vars = true

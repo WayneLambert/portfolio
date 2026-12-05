@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any
 
 from django.conf import settings
 from django.contrib import auth, messages
@@ -13,6 +13,7 @@ from django.contrib.auth.views import (
     PasswordResetView,
 )
 from django.core.mail.message import EmailMultiAlternatives
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.template.loader import render_to_string
 from django.urls import reverse, reverse_lazy
@@ -52,23 +53,26 @@ class UserRegisterView(CreateView):
 
     def user_exists(self, form) -> bool:
         username = form.data["username"]
-        user = User.objects.filter(username=username)
-        return True if user.exists() else False
+        return User.objects.filter(username=username).exists()
 
-    def form_valid(self, form):
-        self.object = form.save()
-        form_valid = super().form_valid(form)
+    def form_valid(self, form) -> HttpResponse:
+        response = super().form_valid(form)
+
         username = form.cleaned_data["username"]
         password = form.cleaned_data["password1"]
         user = auth.authenticate(username=username, password=password)
-        backend = "django.contrib.auth.backends.ModelBackend"
-        auth.login(self.request, user=user, backend=backend)
-        return form_valid
 
-    def form_invalid(self, form):
+        if user is not None:
+            backend = "django.contrib.auth.backends.ModelBackend"
+            auth.login(self.request, user=user, backend=backend)
+
+        return response
+
+    def form_invalid(self, form) -> HttpResponse:
         if self.user_exists(form):
             messages.error(self.request, mark_safe(self.html_msg))
             return redirect(self.register_url)
+        return super().form_invalid(form)
 
 
 class UserLoginView(LoginView):
@@ -195,13 +199,13 @@ class UserLoginView(LoginView):
                 return redirect(self.two_factor_setup_url)
 
             # Scenario 3: The user exists and is using the device token method of 2FA
-            elif user.profile.is_two_factor_auth_by_token:
+            if user.profile.is_two_factor_auth_by_token:
                 self.storage.reset()
                 self.authenticate_user(user=user)
                 return super().post(*args, **kwargs)
 
             # Scenario 4: The user is authenticating with an unexpired email token
-            elif user.profile.is_two_factor_auth_by_email:
+            if user.profile.is_two_factor_auth_by_email:
                 return self.handle_email_auth_user(user)
 
         # If at the token step of the login wizard and the user uses the token method,
@@ -211,6 +215,8 @@ class UserLoginView(LoginView):
             user = User.objects.get(pk=user_pk)
             if user.profile.is_two_factor_auth_by_token:
                 return super().post(*args, **kwargs)
+
+        return None
 
 
 class UserSetupQRView(SetupView):
@@ -290,7 +296,7 @@ class UserSetupEmailTokenView(LoginRequiredMixin, FormView):
     form_class = EmailTokenSubmissionForm
     success_url = reverse_lazy(settings.LOGIN_REDIRECT_URL)
 
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+    def get_context_data(self, **kwargs) -> dict[str, Any]:
         """
         Facilitates a custom token submission form in addition to a
         partly redacted version of the email address and the user's
@@ -396,7 +402,7 @@ class ProfileUpdateView(TwoFactorAuthUserMixin, UserPassesTestMixin, MultiModelF
     def test_func(self) -> bool:
         return self.request.user.get_username() == self.kwargs["username"]
 
-    def get_instances(self) -> Dict[str, Any]:
+    def get_instances(self) -> dict[str, Any]:
         return {
             "userupdateform": self.request.user,
             "profileupdateform": self.request.user.profile,
