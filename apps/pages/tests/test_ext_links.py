@@ -1,4 +1,5 @@
-"""Tests the website's external links (defined as teplate tags)
+"""
+Tests the website's external links (defined as teplate tags)
 
 These test that the links are still returning a 200 status code and are
 therefore not leading the site visitor to a 404 page.
@@ -26,18 +27,15 @@ import os
 import pytest
 import requests
 
-from apps.pages.templatetags.ext_links import (
-    Contacts,
+from .helpers import app_names
+from pages.templatetags.ext_links import (
     CountdownLetters,
     CountdownNumbers,
     DataScience,
     LinkGenerator,
     Scraping,
     SocialMedia,
-    TextAnalysis,
 )
-
-from .helpers import app_names
 
 
 @pytest.mark.slow(reason="Sends a GET request to each link")
@@ -58,11 +56,6 @@ class TestSocialMedia:
         assert link.status_code == 200, "Should return an `OK` status"
 
     @staticmethod
-    def test_stack_overflow_profile():
-        link = requests.get(SocialMedia.stack_overflow_profile_link())
-        assert link.status_code == 200, "Should return an `OK` status"
-
-    @staticmethod
     def test_google_maps_location():
         link = requests.get(SocialMedia.google_maps_location_link())
         assert link.status_code == 200, "Should return an `OK` status"
@@ -76,15 +69,6 @@ class TestLinkGenerator:
     def test_github_url(type, app):
         link = requests.get(LinkGenerator.github_url(type, app))
         assert link.status_code == 200, "Should return an `OK` status"
-
-
-@pytest.mark.slow(reason="Sends a GET request")
-class TestContacts:
-    @staticmethod
-    def test_google_maps_embed_link():
-        link = requests.get(Contacts.google_maps_embed_link())
-        assert link.status_code == 200, "Should return an `OK` status"
-        assert b"B15 3PA" in link.content, "Should contain the postcode of B15 3PA"
 
 
 @pytest.mark.skipif("GITHUB_RUN_ID" in os.environ, reason="Times out in GitHub Actions")
@@ -112,26 +96,6 @@ class TestCountdownNumbers:
 @pytest.mark.slow(reason="Sends a GET request to each link")
 class TestScraping:
     @staticmethod
-    def test_churchill_speech():
-        link = requests.get(Scraping.churchill_speech())
-        assert link.status_code == 200, "Should return an `OK` status"
-
-    @staticmethod
-    def test_gettysburg_speech():
-        link = requests.get(Scraping.gettysburg_speech())
-        assert link.status_code == 200, "Should return an `OK` status"
-
-    @staticmethod
-    def test_gettysburg_source_code():
-        link = requests.get(Scraping.gettysburg_source_code())
-        assert link.status_code == 200, "Should return an `OK` status"
-
-    @staticmethod
-    def test_churchill_source_code():
-        link = requests.get(Scraping.churchill_source_code())
-        assert link.status_code == 200, "Should return an `OK` status"
-
-    @staticmethod
     def test_referendum_source_code():
         link = requests.get(Scraping.referendum_source_code())
         assert link.status_code == 200, "Should return an `OK` status"
@@ -139,14 +103,6 @@ class TestScraping:
     @staticmethod
     def test_sample_referendum_results():
         link = requests.get(Scraping.sample_referendum_results())
-        assert link.status_code == 200, "Should return an `OK` status"
-
-
-@pytest.mark.slow(reason="Sends a GET request")
-class TestTextAnalysis:
-    @staticmethod
-    def test_views_source_code():
-        link = requests.get(TextAnalysis.views_source_code())
         assert link.status_code == 200, "Should return an `OK` status"
 
 

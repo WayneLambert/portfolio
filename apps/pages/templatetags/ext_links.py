@@ -64,13 +64,8 @@ class LinkGenerator:
         return f"https://github.com/WayneLambert/portfolio/{query_str}"
 
 
-class Contacts:
-    @register.simple_tag(name="google_maps_embed_link")
-    def google_maps_embed_link():
-        return "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2430.5527282918692!2d-1.940316583728355!3d52.46912729774982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870bda93e3bf027%3A0x8f4a61d2fb6a1d3f!2sAugustus%20Rd%2C%20Birmingham%20B15%203PA!5e0!3m2!1sen!2suk!4v1630401139728!5m2!1sen!2suk"
-
-
 class CountdownLetters:
+
     @register.simple_tag(name="countdown_letters_game_rules_link")
     def game_rules():
         return "http://wiki.apterous.org/Letters_game"
@@ -83,6 +78,7 @@ class CountdownLetters:
 
 
 class CountdownNumbers:
+
     @register.simple_tag(name="countdown_numbers_game_rules_link")
     def game_rules():  # pragma: no cover
         return "http://datagenetics.com/blog/august32014/index.html"
@@ -95,23 +91,6 @@ class CountdownNumbers:
 
 
 class Scraping:
-    @register.simple_tag(name="churchill_speech_link")
-    def churchill_speech():
-        return "https://www.goodreads.com/quotes/55276-i-have-nothing-to-offer-but-blood-toil-tears-and"
-
-    @register.simple_tag(name="gettysburg_speech_link")
-    def gettysburg_speech():
-        return "https://www.goodreads.com/work/quotes/4694-the-illustrated-gettysburg-address"
-
-    @register.simple_tag(name="scraping_gettysburg_source_code_link")
-    def gettysburg_source_code():
-        scraping_code_url = LinkGenerator.github_url(type="code", app="scraping")
-        return f"{scraping_code_url}/gettysburg.py"
-
-    @register.simple_tag(name="scraping_churchill_source_code_link")
-    def churchill_source_code():
-        scraping_code_url = LinkGenerator.github_url(type="code", app="scraping")
-        return f"{scraping_code_url}/churchill.py"
 
     @register.simple_tag(name="scraping_referendum_source_code_link")
     def referendum_source_code():
@@ -121,13 +100,6 @@ class Scraping:
     @register.simple_tag(name="scraping_sample_ref_results_link")
     def sample_referendum_results():
         return "https://www.bbc.co.uk/news/politics/eu_referendum/results/local/a"
-
-
-class TextAnalysis:
-    @register.simple_tag(name="text_analysis_views_source_code_link")
-    def views_source_code():
-        scraping_code_url = LinkGenerator.github_url(type="code", app="text_analysis")
-        return f"{scraping_code_url}/views.py"
 
 
 class DataScience:

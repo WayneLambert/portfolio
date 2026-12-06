@@ -125,7 +125,7 @@ target-version = "py314"
 
 [tool.ruff.lint]
 # Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
-select = ["E4", "E7", "E9", "F"]
+select = ["E4", "E7", "E9", "F", "I"]
 extend-select = ["I"]
 ignore = ["I001"]
 
@@ -143,15 +143,15 @@ max-complexity = 10
 "aa_project.settings.prod.py" = ["F403", "F405"]
 "aa_project.settings.dev.py" = ["F403", "F405"]
 "aa_project.settings.pytest.pytest.py" = ["F403"]
+"apps.users.apps.py" = ["F401"]
 
 [tool.ruff.lint.isort]
 section-order = [
   "future",
   "standard-library",
   "django",
-  "first-party",
   "third-party",
-  "local-folder",
+  "first-party",
 ]
 
 from-first = false
@@ -163,25 +163,32 @@ order-by-type = false
 known-third-party = [
   "bs4",
   "captcha",
-  "PIL",
+  "click",
   "crispy_forms",
+  "django_recaptcha",
+  "django_ses",
+  "django_otp",
   "dj_database_url",
+  "encrypted_model_fields",
   "factory",
   "hypothesis",
-  "psycopg",
+  "httpx",
   "mixer",
   "phonenumber_field",
+  "PIL",
+  "psycopg",
   "pytest",
-  "rest_framework",
   "requests",
+  "rest_framework",
   "rich",
   "sequences",
   "shapeshifter",
-  "two_factor",
+  "storages",
   "tinymce",
+  "two_factor",
 ]
 
-known-local-folder = [
+known-first-party = [
   "api",
   "blog",
   "contacts",
@@ -189,9 +196,7 @@ known-local-folder = [
   "countdown_numbers",
   "cv",
   "pages",
-  "roulette",
   "scraping",
-  "text_analysis",
   "users",
 ]
 
@@ -244,6 +249,7 @@ norecursedirs = [
   "*.egg",
   "node_modules",
   "media",
+  "infra",
   ".venv",
   "scss",
   "docs",
@@ -263,9 +269,7 @@ testpaths = [
   "apps/countdown_numbers/tests",
   "apps/cv/tests",
   "apps/pages/tests",
-  "apps/roulette/tests",
   "apps/scraping/tests",
-  "apps/text_analysis/tests",
   "apps/users/tests",
 ]
 

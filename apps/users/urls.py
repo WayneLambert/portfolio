@@ -1,9 +1,9 @@
 from django.contrib.auth import views as auth_views
-from django.urls import path, reverse_lazy
+from django.urls import path
 
 from two_factor.views import QRGeneratorView
 
-from apps.users.views import (
+from users.views import (
     ProfileUpdateView,
     ProfileView,
     UserLoginView,

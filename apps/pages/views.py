@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.views.generic import ListView, TemplateView
 
-from apps.blog.models import Post
+from blog.models import Post
 
 
 class SiteHomeView(ListView):
@@ -16,50 +16,8 @@ class SiteHomeView(ListView):
     queryset = Post.published.all()[:3]
 
 
-# Static Pages
 class PortfolioView(TemplateView):
     template_name = "portfolio.html"
-
-
-class AboutMeView(TemplateView):
-    template_name = "about_me.html"
-
-
-class PrivacyPolicyView(TemplateView):
-    template_name = "privacy.html"
-
-
-# Reviews
-class BlogReviewView(TemplateView):
-    template_name = "reviews/blog.html"
-
-
-class APIReviewView(TemplateView):
-    template_name = "reviews/api.html"
-
-
-class CountdownLettersReviewView(TemplateView):
-    template_name = "reviews/countdown_letters.html"
-
-
-class CountdownNumbersReviewView(TemplateView):
-    template_name = "reviews/countdown_numbers.html"
-
-
-class RouletteReviewView(TemplateView):
-    template_name = "reviews/roulette.html"
-
-
-class ScrapingReviewView(TemplateView):
-    template_name = "reviews/scraping.html"
-
-
-class TextAnalysisReviewView(TemplateView):
-    template_name = "reviews/text_analysis.html"
-
-
-class DataScienceReviewView(TemplateView):
-    template_name = "reviews/data_science.html"
 
 
 # Custom Error Templates
