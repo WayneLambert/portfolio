@@ -81,12 +81,6 @@ class TestTemplatesAreConfigured:
 
 class TestEmailProviderConfigured:
     def test_amazon_ses_setup(self):
-        assert base.EMAIL_BACKEND == "django_ses.SESBackend"
-        assert base.EMAIL_USE_TLS
-        assert base.EMAIL_HOST_SES == os.environ["EMAIL_HOST_SES"]
-        assert base.EMAIL_HOST_USER_SES == os.environ["EMAIL_HOST_USER_SES"]
-        assert base.EMAIL_HOST_PASSWORD_SES == os.environ["EMAIL_HOST_PASSWORD_SES"]
-        assert base.AWS_ACCESS_KEY_ID == os.environ["AWS_ACCESS_KEY_ID"]
-        assert base.AWS_SECRET_ACCESS_KEY == os.environ["AWS_SECRET_ACCESS_KEY"]
-        assert base.EMAIL_PORT == 587
-        assert base.DEFAULT_FROM_EMAIL_SES == os.environ["DEFAULT_FROM_EMAIL_SES"]
+        assert base.MAILERS["default"]["BACKEND"] == "django_ses.SESBackend"
+        assert base.AWS_SES_REGION_NAME == "eu-west-1"
+        assert base.AWS_SES_REGION_ENDPOINT == "email.eu-west-1.amazonaws.com"

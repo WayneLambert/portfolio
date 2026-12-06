@@ -6,6 +6,7 @@ from django.contrib.auth.hashers import BasePasswordHasher
 
 from aa_project.settings.base import *
 
+
 # Postgres Testing Database Configuration. Uses in-memory DB
 DATABASES = {
     "default": {
@@ -38,7 +39,11 @@ if "GITHUB_RUN_ID" in os.environ:
     }
 
 # Ensures tests are never sending actual emails
-EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.locmem.EmailBackend",
+    },
+}
 
 # Ensures tests have access to a password for tests from the environment
 PYTEST_TEST_PASSWORD = os.environ["PYTEST_TEST_PASSWORD"]
