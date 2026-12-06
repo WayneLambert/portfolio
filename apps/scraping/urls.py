@@ -1,7 +1,7 @@
 from django.urls import path
 
-from scraping.referendum import get_referendum_results
-from scraping.views import ScrapingOptionsView
+from apps.scraping.referendum import get_referendum_results
+from apps.scraping.views import ScrapingOptionsView
 
 
 app_name = "scraping"

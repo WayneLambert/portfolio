@@ -51,15 +51,15 @@ THIRD_PARTY_APPS = [
 
 # Project Apps
 PROJECT_APPS = [
-    "api.apps.ApiConfig",
-    "blog.apps.BlogConfig",
-    "contacts.apps.ContactsConfig",
-    "countdown_letters.apps.CountdownLettersConfig",
-    "countdown_numbers.apps.CountdownNumbersConfig",
-    "cv.apps.CvConfig",
-    "pages.apps.PagesConfig",
-    "scraping.apps.ScrapingConfig",
-    "users.apps.UsersConfig",
+    "apps.api.apps.ApiConfig",
+    "apps.blog.apps.BlogConfig",
+    "apps.contacts.apps.ContactsConfig",
+    "apps.countdown_letters.apps.CountdownLettersConfig",
+    "apps.countdown_numbers.apps.CountdownNumbersConfig",
+    "apps.cv.apps.CvConfig",
+    "apps.pages.apps.PagesConfig",
+    "apps.scraping.apps.ScrapingConfig",
+    "apps.users.apps.UsersConfig",
 ]
 
 INSTALLED_APPS = (
