@@ -238,14 +238,18 @@ LOGIN_REDIRECT_URL = "blog:home"
 LOGOUT_REDIRECT_URL = "blog:home"
 
 # Django SES Email Backend Settings
-EMAIL_BACKEND = "django_ses.SESBackend"
+MAILERS = {
+    "default": {
+        "BACKEND": "django_ses.SESBackend",
+    },
+}
+
 AWS_SES_REGION_NAME = "eu-west-1"
 AWS_SES_REGION_ENDPOINT = "email.eu-west-1.amazonaws.com"
+
 EMAIL_HOST_SES = os.environ["EMAIL_HOST_SES"]
 EMAIL_HOST_USER_SES = os.environ["EMAIL_HOST_USER_SES"]
 EMAIL_HOST_PASSWORD_SES = os.environ["EMAIL_HOST_PASSWORD_SES"]
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL_SES = os.environ["DEFAULT_FROM_EMAIL_SES"]
 
 # Django Storages Settings
