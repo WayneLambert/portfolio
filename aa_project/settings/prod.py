@@ -1,10 +1,8 @@
-#  ruff: noqa: F403, F405
-
 import os
 
-from aa_project.settings.base import *
-
 import dj_database_url
+
+from aa_project.settings.base import *
 
 
 DEBUG = False
